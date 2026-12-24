@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zingra777 — Invite & Play</title>
+  <style>
+    body{margin:0;font-family:system-ui,sans-serif;background:#0b0b10;color:#fff;display:grid;place-items:center;min-height:100vh;padding:16px}
+    .card{max-width:440px;width:100%;background:#151521;border:1px solid #2b2b40;border-radius:16px;padding:20px}
+    .btn{display:block;width:100%;text-align:center;padding:12px;margin-top:10px;border-radius:10px;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+    .primary{background:#7c3aed;color:#fff}
+    .sec{background:#242438;color:#fff}
+    .code{background:#0b0b10;padding:10px;border-radius:8px;margin:10px 0;font-family:monospace}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Zingra777</h2>
+    <p>Referral Code:</p>
+    <div class="code" id="refBox">NONE</div>
+    <a class="btn primary" id="openApp" href="zingra777://invite">Open in App</a>
+    <a class="btn sec" id="dlApk" href="#download">Download APK</a>
+    <button class="btn sec" id="copyBtn" type="button">Copy Invite Link</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const ref = (params.get("ref") || "").trim();
+    if (ref) {
+      document.getElementById("refBox").textContent = ref;
+      document.getElementById("openApp").href = "zingra777://invite?ref=" + encodeURIComponent(ref);
+      localStorage.setItem("zingra_ref", ref);
+    }
+    document.getElementById("copyBtn").onclick = () => {
+      navigator.clipboard?.writeText(location.href);
+      alert("Link copied");
+    };
+  </script>
+</body>
+</html>
